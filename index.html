@@ -1,133 +1,243 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fizika fanidan mavzular ro'yxati</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 15px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 22px;
-            margin-bottom: 15px;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        a {
-            display: block;
-            padding: 10px 14px;
-            background-color: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: background 0.3s;
-            font-size: 15px;
-        }
-        a:hover {
-            background-color: #2980b9;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9-sinf Fizika — Barcha mavzular va testlar (Xushnoza1)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1b2a3a;
+      --muted: #5a6d82;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #e8691f;
+      --border: #dbe4f0;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #60a5fa;
+        --primary-soft: #1e3a5f;
+        --accent: #fb923c;
+        --border: #334155;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      padding: 26px 22px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .search-bar {
+      margin-bottom: 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    .search-bar input:focus {
+      border-color: var(--primary);
+    }
+    section {
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 1.22rem;
+      margin: 0 0 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    a.card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .badge.test {
+      background: rgba(232, 105, 31, 0.14);
+      color: var(--accent);
+    }
+    .title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .file-name {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .hidden { display: none !important; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>⚛️ 9-sinf Fizika — Interaktiv darslar va testlar</h1>
+      <p>Mavzular, masalalar yechimlari, laboratoriya ishlari va choraklik nazorat testlari toʻplami</p>
+    </header>
 
-<div class="container">
-    <h1>Fizika Fanidan Mavzular Va Topshiriqlar</h1>
-    <input type="text" id="searchBox" placeholder="Mavzu nomini qidirish..." onkeyup="filterFiles()">
-    
-    <ul id="fileList">
-        <li><a href="1-bob.nazorat.html">1-bob nazorat</a></li>
-        <li><a href="13.html">13-mavzu</a></li>
-        <li><a href="15.html">15-mavzu</a></li>
-        <li><a href="17.html">17-mavzu</a></li>
-        <li><a href="21.html">21-mavzu</a></li>
-        <li><a href="22.html">22-mavzu</a></li>
-        <li><a href="23.html">23-mavzu</a></li>
-        <li><a href="24_§_Issiqlik_jarayonlarining_qaytar_va_qaytmasligi.html">24-§. Issiqlik jarayonlarining qaytar va qaytmasligi</a></li>
-        <li><a href="25_mavzu_laboratoriya_ishi_(1).html">25-mavzu. Laboratoriya ishi</a></li>
-        <li><a href="2_bob_nazorat_imtihoni_(1).html">2-bob nazorat imtihoni</a></li>
-        <li><a href="34_§ob_sirti_taranglik.html">34-§. Suyuqlik sirti taranglik</a></li>
-        <li><a href="37.html">37-mavzu</a></li>
-        <li><a href="3.bob_nazorat_imtihoni.html">3-bob nazorat imtihoni</a></li>
-        <li><a href="4.nazorat.html">4-nazorat</a></li>
-        <li><a href="7-MAVZU.index.html">7-mavzu indeks</a></li>
-        <li><a href="9-sinf_fizika_1li-bob_masalalar_yechish.html">9-sinf fizika I-bob masalalar yechish</a></li>
-        <li><a href="9-sinf_fizika_ii_bob_masalalar_2_.html">9-sinf fizika II-bob masalalar</a></li>
-        <li><a href="9-sinf_fizika_issiq-k_mashinalari_tsikli.html">9-sinf fizika issiqlik mashinalari tsikli</a></li>
-        <li><a href="Fizika 9-sinf-_Molekularning massasi va o`lchami.html">Fizika 9-sinf: Molekulaning massasi va o'lchami</a></li>
-        <li><a href="ideal gaz - 9-sinf fizika.html">Ideal gaz - 9-sinf fizika</a></li>
-        <li><a href="Modda miqdori - 9-sinf fizika (Int).html">Modda miqdori - 9-sinf fizika</a></li>
-        <li><a href="Molekular-kinetik nazariya (9-sinf fizika Int).html">Molekular-kinetik nazariya</a></li>
-        <li><a href="Namlik masalalari.html">Namlik masalalari</a></li>
-        <li><a href="Nisbiy namlik laboratoriyasi (2).html">Nisbiy namlik laboratoriyasi</a></li>
-        <li><a href="Termodinamik ish.html">Termodinamik ish</a></li>
-        <li><a href="atmosfera.html">Atmosfera</a></li>
-        <li><a href="buglanish_konden-satsiya.html">Bug'lanish va kondensatsiya</a></li>
-        <li><a href="erish-va-qotish.html">Erish va qotish</a></li>
-        <li><a href="issiq_xossajig.html">Issiqlik xossalari</a></li>
-        <li><a href="fizika_9-sinf_18_masalalar.html">Fizika 9-sinf 18-masalalar</a></li>
-        <li><a href="gaz-qonunlari-masalalar.html">Gaz qonunlari masalalar</a></li>
-        <li><a href="hollash-kapillyar.html"> Ho'llash va kapillyarlik</a></li>
-        <li><a href="ichki-yonuv-dvigatellari (1).html">Ichki yonuv dvigatellari</a></li>
-        <li><a href="ideal-gaz-masalalar.html">Ideal gaz masalalari</a></li>
-        <li><a href="isiqlik dvigateli-FIK (1).html">Issiqlik dvigateli va FIK</a></li>
-        <li><a href="izobarik-jarayon.html">Izobarik jarayon</a></li>
-        <li><a href="izotermik_jarayon.html">Izotermik jarayon</a></li>
-        <li><a href="izoxorik_jarayon.html">Izoxorik jarayon</a></li>
-        <li><a href="kristal-amorf-beruniy.html">Kristal va amorf jismlar</a></li>
-        <li><a href="masalalar_mkt (1).html">MKT masalalari (1)</a></li>
-        <li><a href="masalalar_mkt.html">MKT masalalari</a></li>
-        <li><a href="qattiq-jisimlar-mexanik-xossalari (1).html">Qattiq jismlar mexanik xossalari</a></li>
-        <li><a href=" suyuqlik-xossalari.html">Suyuqlik xossalari</a></li>
-        <li><a href="temperatura (1).html">Temperatura</a></li>
-    </ul>
-</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Mavzu yoki test nomini qidiring (masalan: izobarik, namlik, 1-chorak)...">
+    </div>
 
-<script>
-function filterFiles() {
-    let input = document.getElementById('searchBox').value.toLowerCase();
-    let ul = document.getElementById('fileList');
-    let li = ul.getElementsByTagName('li');
-    
-    for (let i = 0; i < li.length; i++) {
-        let a = li[i].getElementsByTagName('a')[0];
-        let textValue = a.textContent || a.innerText;
-        if (textValue.toLowerCase().indexOf(input) > -1) {
-            li[i].style.display = "";
-        } else {
-            li[i].style.display = "none";
-        }
-    }
-}
-</script>
+    <section>
+      <h2>📚 Mavzular (1–41)</h2>
+      <div class="grid" id="topicsGrid">
+        <a class="card" href="mavzu1.html"><span class="badge">1-mavzu</span><span class="title">1-mavzu (MKN asoslari)</span><span class="file-name">mavzu1.html</span></a>
+        <a class="card" href="mavzu2.html"><span class="badge">2-mavzu</span><span class="title">2-mavzu</span><span class="file-name">mavzu2.html</span></a>
+        <a class="card" href="mavzu3.html"><span class="badge">3-mavzu</span><span class="title">3-mavzu</span><span class="file-name">mavzu3.html</span></a>
+        <a class="card" href="mavzu5.html"><span class="badge">5-mavzu</span><span class="title">Ideal gaz (9-sinf fizika)</span><span class="file-name">mavzu5.html</span></a>
+        <a class="card" href="mavzu6.html"><span class="badge">6-mavzu</span><span class="title">Temperatura</span><span class="file-name">mavzu6.html</span></a>
+        <a class="card" href="mavzu7.html"><span class="badge">7-mavzu</span><span class="title">7-mavzu</span><span class="file-name">mavzu7.html</span></a>
+        <a class="card" href="mavzu10.html"><span class="badge">10-mavzu</span><span class="title">10-mavzu</span><span class="file-name">mavzu10.html</span></a>
+        <a class="card" href="mavzu11.html"><span class="badge">11-mavzu</span><span class="title">Izobarik jarayon</span><span class="file-name">mavzu11.html</span></a>
+        <a class="card" href="mavzu12.html"><span class="badge">12-mavzu</span><span class="title">Izoxorik jarayon</span><span class="file-name">mavzu12.html</span></a>
+        <a class="card" href="mavzu13.html"><span class="badge">13-mavzu</span><span class="title">13-mavzu</span><span class="file-name">mavzu13.html</span></a>
+        <a class="card" href="mavzu15.html"><span class="badge">15-mavzu</span><span class="title">15-mavzu</span><span class="file-name">mavzu15.html</span></a>
+        <a class="card" href="mavzu16.html"><span class="badge">16-mavzu</span><span class="title">Termodinamik ish</span><span class="file-name">mavzu16.html</span></a>
+        <a class="card" href="mavzu17.html"><span class="badge">17-mavzu</span><span class="title">17-mavzu</span><span class="file-name">mavzu17.html</span></a>
+        <a class="card" href="mavzu21.html"><span class="badge">21-mavzu</span><span class="title">21-mavzu</span><span class="file-name">mavzu21.html</span></a>
+        <a class="card" href="mavzu22.html"><span class="badge">22-mavzu</span><span class="title">22-mavzu</span><span class="file-name">mavzu22.html</span></a>
+        <a class="card" href="mavzu23.html"><span class="badge">23-mavzu</span><span class="title">23-mavzu</span><span class="file-name">mavzu23.html</span></a>
+        <a class="card" href="mavzu24.html"><span class="badge">24-mavzu</span><span class="title">24-mavzu</span><span class="file-name">mavzu24.html</span></a>
+        <a class="card" href="mavzu25.html"><span class="badge">25-mavzu</span><span class="title">25-mavzu: Laboratoriya ishi</span><span class="file-name">mavzu25.html</span></a>
+        <a class="card" href="mavzu26.html"><span class="badge">26-mavzu</span><span class="title">Ichki yonuv dvigatellari</span><span class="file-name">mavzu26.html</span></a>
+        <a class="card" href="mavzu27.html"><span class="badge">27-mavzu</span><span class="title">Issiqlik dvigatellari FIK</span><span class="file-name">mavzu27.html</span></a>
+        <a class="card" href="mavzu28.html"><span class="badge">28-mavzu</span><span class="title">28-mavzu</span><span class="file-name">mavzu28.html</span></a>
+        <a class="card" href="mavzu29.html"><span class="badge">29-mavzu</span><span class="title">29-mavzu</span><span class="file-name">mavzu29.html</span></a>
+        <a class="card" href="mavzu30.html"><span class="badge">30-mavzu</span><span class="title">30-mavzu</span><span class="file-name">mavzu30.html</span></a>
+        <a class="card" href="mavzu31.html"><span class="badge">31-mavzu</span><span class="title">Suyuqlik xossalari</span><span class="file-name">mavzu31.html</span></a>
+        <a class="card" href="mavzu32.html"><span class="badge">32-mavzu</span><span class="title">Hoʻllash va kapillyar hodisalar</span><span class="file-name">mavzu32.html</span></a>
+        <a class="card" href="mavzu34.html"><span class="badge">34-mavzu</span><span class="title">34-mavzu</span><span class="file-name">mavzu34.html</span></a>
+        <a class="card" href="mavzu35.html"><span class="badge">35-mavzu</span><span class="title">Kristall va amorf jismlar</span><span class="file-name">mavzu35.html</span></a>
+        <a class="card" href="mavzu36.html"><span class="badge">36-mavzu</span><span class="title">36-mavzu</span><span class="file-name">mavzu36.html</span></a>
+        <a class="card" href="mavzu37.html"><span class="badge">37-mavzu</span><span class="title">37-mavzu</span><span class="file-name">mavzu37.html</span></a>
+        <a class="card" href="mavzu38.html"><span class="badge">38-mavzu</span><span class="title">Erish va qotish</span><span class="file-name">mavzu38.html</span></a>
+        <a class="card" href="mavzu39.html"><span class="badge">39-mavzu</span><span class="title">Erish issiqligi</span><span class="file-name">mavzu39.html</span></a>
+        <a class="card" href="mavzu40.html"><span class="badge">40-mavzu</span><span class="title">Bugʻlanish va kondensatsiya</span><span class="file-name">mavzu40.html</span></a>
+        <a class="card" href="mavzu41.html"><span class="badge">41-mavzu</span><span class="title">41-mavzu</span><span class="file-name">mavzu41.html</span></a>
+      </div>
+    </section>
 
+    <section>
+      <h2>🧮 Masalalar va amaliy mashgʻulotlar</h2>
+      <div class="grid">
+        <a class="card" href="masalalar_mkt.html"><span class="badge">1-chorak</span><span class="title">MKT masalalar</span><span class="file-name">masalalar_mkt.html</span></a>
+        <a class="card" href="masalalar_mkt%20(1).html"><span class="badge">1-chorak</span><span class="title">MKT masalalar (qoʻshimcha)</span><span class="file-name">masalalar_mkt (1).html</span></a>
+        <a class="card" href="ideal-gaz-masalalar.html"><span class="badge">1-chorak</span><span class="title">Ideal gaz masalalar</span><span class="file-name">ideal-gaz-masalalar.html</span></a>
+        <a class="card" href="gaz-qonunlari-masalalar.html"><span class="badge">1-chorak</span><span class="title">Gaz qonunlari masalalar</span><span class="file-name">gaz-qonunlari-masalalar.html</span></a>
+        <a class="card" href="fizika_9_sinf_18_masalalar.html"><span class="badge">2-chorak</span><span class="title">18-mavzu masalalar (9-sinf fizika)</span><span class="file-name">fizika_9_sinf_18_masalalar.html</span></a>
+        <a class="card" href="Namlik%20masalalari.html"><span class="badge">4-chorak</span><span class="title">Namlik masalalari</span><span class="file-name">Namlik masalalari.html</span></a>
+        <a class="card" href="Nisbiy_namlik2.html"><span class="badge">4-chorak</span><span class="title">Nisbiy namlik (2)</span><span class="file-name">Nisbiy_namlik2.html</span></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>✅ Nazorat ishlari va choraklik testlar</h2>
+      <div class="grid">
+        <a class="card" href="1-bob.nazorat.html"><span class="badge test">1-chorak</span><span class="title">1-bob nazorat ishi</span><span class="file-name">1-bob.nazorat.html</span></a>
+        <a class="card" href="1_chorak.html"><span class="badge test">1-chorak</span><span class="title">1-chorak kirish testi</span><span class="file-name">1_chorak.html</span></a>
+        <a class="card" href="2-chorak%20kirish%20testi.html"><span class="badge test">2-chorak</span><span class="title">2-chorak kirish testi</span><span class="file-name">2-chorak kirish testi.html</span></a>
+        <a class="card" href="2_bob_nazorat_imtihoni%20(1).html"><span class="badge test">2-chorak</span><span class="title">2-bob nazorat imtihoni</span><span class="file-name">2_bob_nazorat_imtihoni (1).html</span></a>
+        <a class="card" href="3-chorak%20kirish%20testi.html"><span class="badge test">3-chorak</span><span class="title">3-chorak kirish testi</span><span class="file-name">3-chorak kirish testi.html</span></a>
+        <a class="card" href="3.bob_nazorat_imtihoni%20(1).html"><span class="badge test">3-chorak</span><span class="title">3-bob nazorat imtihoni</span><span class="file-name">3.bob_nazorat_imtihoni (1).html</span></a>
+        <a class="card" href="4-chorak%20kirish%20testi.html"><span class="badge test">4-chorak</span><span class="title">4-chorak kirish testi</span><span class="file-name">4-chorak kirish testi.html</span></a>
+        <a class="card" href="4.nazorat.html"><span class="badge test">4-chorak</span><span class="title">4-bob nazorat ishi</span><span class="file-name">4.nazorat.html</span></a>
+      </div>
+    </section>
+
+    <footer>
+      Xushnoza1 · GitHub Pages uchun tayyorlangan bosh sahifa
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.classList.toggle('hidden', !text.includes(q));
+      });
+    });
+  </script>
 </body>
-</html>
+      </html>
+      
